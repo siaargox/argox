@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIA Argo X - Техническая служба</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #ff8c00;
+            --dark-bg: #111111;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: var(--primary-orange);
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: 1px solid var(--primary-orange);
+            color: var(--text-light);
+            padding: 5px 10px;
+            cursor: pointer;
+            margin-left: 5px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .lang-switch button.active {
+            background: var(--primary-orange);
+            color: #000;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581094288338-2314dddb7ee1?auto=format&fit=crop&q=80&w=1200') no-repeat center/cover;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 30px; }
+
+        .btn {
+            background: var(--primary-orange);
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .services {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1-fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        .service-card h3 { color: var(--primary-orange); margin-top: 0; }
+
+        .contacts {
+            text-align: center;
+            padding: 50px 20px;
+            background: #0a0a0a;
+        }
+
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #555; }
+
+        [lang="lv"] { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SIA "ARGO X"</div>
+    <div class="lang-switch">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-lv" onclick="setLang('lv')">LV</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="content-ru" lang="ru">
+        <h1>Профессиональное обслуживание коммуникаций</h1>
+        <p>Более 5 лет опыта в замене труб ХВС, ГВС и канализации</p>
+        <a href="tel:+37100000000" class="btn">Позвонить специалисту</a>
+    </div>
+    <div class="content-lv" lang="lv">
+        <h1>Profesionāla komunikāciju apkalpošana</h1>
+        <p>Vairāk nekā 5 gadu pieredze AUK, KAR ūdensvada un kanalizācijas nomaiņā</p>
+        <a href="tel:+37100000000" class="btn">Zvanīt speciālistam</a>
+    </div>
+</section>
+
+<section class="services">
+    <div class="service-card">
+        <div lang="ru">
+            <h3>Замена труб</h3>
+            <p>Полный цикл работ по замене труб холодного и горячего водоснабжения в квартирах и домах.</p>
+        </div>
+        <div lang="lv">
+            <h3>Cauruļu nomaiņa</h3>
+            <p>Pilns darbu cikls aukstā un karstā ūdensvada cauruļu nomaiņai dzīvokļos un mājās.</p>
+        </div>
+    </div>
+    <div class="service-card">
+        <div lang="ru">
+            <h3>Канализация</h3>
+            <p>Монтаж и ремонт внутренних и наружных систем канализации любой сложности.</p>
+        </div>
+        <div lang="lv">
+            <h3>Kanalizācija</h3>
+            <p>Iekšējo un ārējo kanalizācijas sistēmu montāža un remonts jebkuras sarežģītības pakāpē.</p>
+        </div>
+    </div>
+    <div class="service-card">
+        <div lang="ru">
+            <h3>Техническая служба</h3>
+            <p>Комплексное техническое обслуживание жилых зданий и аварийные работы.</p>
+        </div>
+        <div lang="lv">
+            <h3>Tehniskais dienests</h3>
+            <p>Dzīvojamo ēku kompleksā tehniskā apkope un avārijas darbi.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contacts">
+    <h2 id="contacts-title">Контакты / Kontakti</h2>
+    <p>SIA "Argo X"<br>
+    Рига, Латвия<br>
+    Тел: <a href="tel:+37100000000" style="color: var(--primary-orange);">+371 00 000 000</a><br>
+    E-mail: info@argox.lv</p>
+</section>
+
+<footer>
+    &copy; 2024 SIA "Argo X". All rights reserved.
+</footer>
+
+<script>
+    function setLang(lang) {
+        // Прячем все элементы с атрибутом lang
+        document.querySelectorAll('[lang]').forEach(el => {
+            el.style.display = 'none';
+        });
+        
+        // Показываем элементы выбранного языка
+        document.querySelectorAll('[lang="' + lang + '"]').forEach(el => {
+            if (el.tagName === 'DIV' || el.tagName === 'SECTION') {
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'inline-block';
+            }
+        });
+
+        // Переключаем активную кнопку
+        document.getElementById('btn-ru').classList.remove('active');
+        document.getElementById('btn-lv').classList.remove('active');
+        document.getElementById('btn-' + lang).classList.add('active');
+    }
+    
+    // Установка языка по умолчанию
+    setLang('ru');
+</script>
+
+</body>
+</html>
